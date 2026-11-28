@@ -82,6 +82,20 @@ body {
   opacity: 0.62;
 }
 
+#overlay p.xkcd {
+  font-size: clamp(11px, 1.8vw, 13px);
+  opacity: 0.45;
+}
+
+#overlay p.xkcd a {
+  color: #58a6ff;
+  text-decoration: none;
+}
+
+#overlay p.xkcd a:hover {
+  text-decoration: underline;
+}
+
 #overlay .buttons {
   display: flex;
   flex-wrap: wrap;

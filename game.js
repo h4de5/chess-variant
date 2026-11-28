@@ -635,6 +635,7 @@ function showMenu() {
     "<h1>Pl\u00e4ttchen-Schach</h1>" +
     "<p>Schach mit 2\u00d72-Pl\u00e4ttchen und einem Loch.</p>" +
     '<p class="hint">Figuren normal ziehen oder ein Pl\u00e4ttchen neben dem Loch mit den Pfeilen am Loch hineinschieben. Das Loch wandert mit.</p>' +
+    '<p class="hint xkcd">Inspiriert von <a href="https://xkcd.com/3139/" target="_blank" rel="noopener">xkcd #3139</a></p>' +
     '<div class="buttons">' +
     '<button data-mode="computer">Gegen Computer</button>' +
     '<button data-mode="player" class="secondary">2 Spieler</button>' +
