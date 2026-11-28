@@ -20,8 +20,8 @@ const PANEL_Y = 20;
 const PANEL_W = 180;
 const PANEL_H = 560;
 
-const LIGHT_SQ = "#e9d6b0";
-const DARK_SQ = "#a97b52";
+const LIGHT_SQ = "#ffffff";
+const DARK_SQ = "#cccccc";
 
 const ARROW_R = 15;
 
@@ -1573,8 +1573,8 @@ function drawPiece(piece, cx, cy, size) {
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
   ctx.lineWidth = Math.max(2, size * 0.035);
-  ctx.strokeStyle = color === "w" ? "#2b2b2b" : "#f2f2f2";
-  ctx.fillStyle = color === "w" ? "#f7f7f7" : "#1a1a1a";
+  ctx.strokeStyle = "#2b2b2b";
+  ctx.fillStyle = color === "w" ? "#f7f7f7" : "#555555";
   ctx.strokeText(glyph, cx, cy + size * 0.04);
   ctx.fillText(glyph, cx, cy + size * 0.04);
 }
@@ -1585,20 +1585,31 @@ function drawHole() {
   ctx.fillRect(BOARD_X + o.c * SQ, BOARD_Y + o.r * SQ, 2 * SQ, 2 * SQ);
 }
 
+function wobbleLine(x1, y1, x2, y2, amp = 3, segs = 12) {
+  const dx = (x2 - x1) / segs;
+  const dy = (y2 - y1) / segs;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  for (let i = 1; i < segs; i++) {
+    const x = x1 + dx * i + (Math.random() - 0.5) * amp * 2;
+    const y = y1 + dy * i + (Math.random() - 0.5) * amp * 2;
+    ctx.lineTo(x, y);
+  }
+  ctx.lineTo(x2, y2);
+}
+
 function drawTileGrid() {
   ctx.save();
   ctx.strokeStyle = "rgba(0, 0, 0, 0.55)";
   ctx.lineWidth = 2.5;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
   for (let k = 1; k < 4; k++) {
     const x = BOARD_X + k * 2 * SQ;
-    ctx.beginPath();
-    ctx.moveTo(x, BOARD_Y);
-    ctx.lineTo(x, BOARD_Y + BOARD);
+    wobbleLine(x, BOARD_Y, x, BOARD_Y + BOARD);
     ctx.stroke();
     const y = BOARD_Y + k * 2 * SQ;
-    ctx.beginPath();
-    ctx.moveTo(BOARD_X, y);
-    ctx.lineTo(BOARD_X + BOARD, y);
+    wobbleLine(BOARD_X, y, BOARD_X + BOARD, y);
     ctx.stroke();
   }
   ctx.restore();
@@ -1759,8 +1770,14 @@ function render() {
   if (humanCanAct()) drawSlideArrows();
 
   ctx.strokeStyle = "#2b2b2b";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(BOARD_X - 1, BOARD_Y - 1, BOARD + 2, BOARD + 2);
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  const bx = BOARD_X - 1, by = BOARD_Y - 1, bw = BOARD + 2, bh = BOARD + 2;
+  wobbleLine(bx, by, bx + bw, by); ctx.stroke();
+  wobbleLine(bx + bw, by, bx + bw, by + bh); ctx.stroke();
+  wobbleLine(bx + bw, by + bh, bx, by + bh); ctx.stroke();
+  wobbleLine(bx, by + bh, bx, by); ctx.stroke();
 
   drawPanel();
 
