@@ -10,8 +10,10 @@ docs/*-local.md
 secrets.env
 opencode.json
 
-# Build output (created by the Pages workflow)
+# Build output
 /_site/
+/dist/
+/node_modules/
 
 # OS
 .DS_Store
