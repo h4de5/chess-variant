@@ -1587,8 +1587,8 @@ function drawHole() {
 
 function drawTileGrid() {
   ctx.save();
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = "rgba(0, 0, 0, 0.35)";
+  ctx.lineWidth = 2;
   for (let k = 1; k < 4; k++) {
     const x = BOARD_X + k * 2 * SQ;
     ctx.beginPath();
